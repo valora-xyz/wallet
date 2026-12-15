@@ -1,7 +1,9 @@
 name: Semantic PR title
 
 on:
-  pull_request_target:
+  # pull_request_target is blocked by default on public repos since 2026-12-02.
+  # The title check needs no secrets and no write token, so pull_request is enough.
+  pull_request:
     types:
       - opened
       - reopened
@@ -9,14 +11,24 @@ on:
       - synchronize
   merge_group:
 
+permissions: {}
+
 jobs:
   semantic-pr-title:
     name: Semantic PR title
     runs-on: ubuntu-latest
     steps:
-      - uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50 # v6.1.1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        # This action can only be run in `pull_request_target` and `pull_request` events
-        # Workaround from https://github.com/amannn/action-semantic-pull-request/issues/236#issuecomment-1695654373
+      # Merge queue runs have no PR title; the job only has to report success
+      - name: Check PR title follows Conventional Commits
         if: ${{ github.event_name != 'merge_group' }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|chore|docs|refactor|test|perf|ci|build|revert|style)(\([^()]+\))?!?: [^[:space:]].*$'
+          if [[ "$PR_TITLE" =~ $pattern ]]; then
+            echo "PR title is valid: $PR_TITLE"
+          else
+            echo "::error::PR title must follow Conventional Commits, e.g. 'feat(send): add X' or 'fix!: drop Y'. Allowed types: feat, fix, chore, docs, refactor, test, perf, ci, build, revert, style."
+            echo "Got: $PR_TITLE"
+            exit 1
+          fi
