@@ -6,7 +6,7 @@
   "private": true,
   "main": "index.tsx",
   "engines": {
-    "node": "24.16.0"
+    "node": "26.15.0"
   },
   "scripts": {
     "prebuild": "expo prebuild --clean",
@@ -59,14 +59,14 @@
     "@valora/react-native-fs": "^2.20.1",
     "@valora/react-native-keychain": "^10.0.0-valora.1",
     "@valora/react-native-webview": "^13.13.4",
-    "@walletconnect/react-native-compat": "^2.19.0",
+    "@walletconnect/react-native-compat": "2.21.9",
     "expo": "^54.0.33",
     "expo-build-properties": "~1.0.10",
     "expo-camera": "~17.0.10",
     "expo-constants": "~18.0.13",
     "expo-dev-client": "~6.0.20",
     "expo-font": "~13.3.2",
-    "expo-splash-screen": "~0.27.7",
+    "expo-splash-screen": "~0.30.10",
     "expo-status-bar": "~2.2.3",
     "lottie-react-native": "^5.1.6",
     "mixpanel-react-native": "^3.2.1",
@@ -98,7 +98,7 @@
     "react-native-simple-toast": "^3.3.2",
     "react-native-svg": "^15.11.2",
     "react-native-video": "^6.16.1",
-    "wallet-stack": "^1.0.0-alpha.140"
+    "wallet-stack": "^1.0.0-alpha.148"
   },
   "devDependencies": {
     "@actions/github": "^5.1.1",
@@ -127,6 +127,18 @@
     "tslib": "^2.8.1",
     "typescript": "^5.9.3",
     "yargs": "^17.7.2"
+  },
+  "resolutions": {
+    "cross-spawn": "^7.1.1",
+    "undici": ">=6.29.1 <7.0.0",
+    "@grpc/grpc-js": "~1.13.6",
+    "postcss": "^8.5.18",
+    "shell-quote": "^1.9.0",
+    "knip/js-yaml": "^4.3.2",
+    "**/viem/ws": "^8.23.0",
+    "**/@walletconnect/utils/viem": "^2.38.0",
+    "**/ethers/ws": "^8.23.0",
+    "**/@react-navigation/*/nanoid": "^3.3.18"
   },
   "prettier": "@valora/prettier-config",
   "expo": {
