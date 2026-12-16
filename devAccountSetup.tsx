@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
+// TODO: Move dev account auto-setup into wallet-stack (e.g. as a dev-only option
+// in createApp()) so this repo doesn't need to lazily import wallet-stack internals.
 import React, { useEffect, useState } from 'react'
 import Toast from 'react-native-simple-toast'
 

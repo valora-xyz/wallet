@@ -78,6 +78,7 @@ const App = createApp({
   },
 })
 
+// TODO: Move dev account auto-setup into wallet-stack (e.g. via createApp())
 const devMnemonic = __DEV__ ? process.env.EXPO_PUBLIC_DEV_MNEMONIC : undefined
 const devPin = __DEV__ ? process.env.EXPO_PUBLIC_DEV_PIN : undefined
 
