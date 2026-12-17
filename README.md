@@ -1,5 +1,11 @@
 # Valora Mobile App
 
+> [!IMPORTANT]
+> **This repository is deprecated.** The Valora app moved to the
+> [wallet-stack](https://github.com/valora-xyz/wallet-stack) monorepo as
+> [`apps/valora`](https://github.com/valora-xyz/wallet-stack/tree/main/apps/valora).
+> Open new pull requests and issues there. Nightly and store builds come from wallet-stack.
+
 ![Checks](https://github.com/valora-xyz/wallet/actions/workflows/check.yml/badge.svg)
 ![E2E](https://github.com/valora-xyz/wallet/actions/workflows/e2e-main.yml/badge.svg)
 [![Codecov](https://img.shields.io/codecov/c/github/valora-xyz/wallet)](https://codecov.io/gh/valora-xyz/wallet)
