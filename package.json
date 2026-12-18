@@ -28,6 +28,9 @@
     "sync-eas-node-version": "ts-node ./scripts/sync-eas-node-version.ts",
     "pre-deploy": "yarn version --no-git-tag-version",
     "generate-release-notes": "ts-node ./scripts/generate-release-notes.ts",
+    "dev:clear-data:ios": "xcrun simctl terminate booted co.clabs.valora.dev 2>/dev/null; d=$(xcrun simctl get_app_container booted co.clabs.valora.dev data) && [ -n \"$d\" ] && rm -rf \"$d\"/* && xcrun simctl keychain booted reset && echo 'iOS: cleared app data and keychain'",
+    "dev:clear-data:android": "adb shell pm clear co.clabs.valora.dev",
+    "dev:clear-data:auto": "(yarn -s dev:clear-data:ios 2>/dev/null || true) && (yarn -s dev:clear-data:android 2>/dev/null || true)",
     "postinstall": "patch-package"
   },
   "dependencies": {

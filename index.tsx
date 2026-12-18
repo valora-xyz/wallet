@@ -5,6 +5,7 @@ import Logo from './assets/Logo'
 import WelcomeLogo from './assets/WelcomeLogo'
 import background from './assets/background.jpg'
 import introBackground from './assets/intro-background.png'
+import { withDevAccountSetup } from './devAccountSetup'
 
 const expoConfig = Constants.expoConfig
 if (!expoConfig) {
@@ -77,7 +78,19 @@ const App = createApp({
   },
 })
 
+// TODO: Move dev account auto-setup into wallet-stack (e.g. via createApp())
+const devMnemonic = __DEV__ ? process.env.EXPO_PUBLIC_DEV_MNEMONIC : undefined
+const devPin = __DEV__ ? process.env.EXPO_PUBLIC_DEV_PIN : undefined
+
+const RootApp =
+  __DEV__ && (devMnemonic || devPin)
+    ? withDevAccountSetup(App, {
+        mnemonic: devMnemonic,
+        pin: devPin,
+      })
+    : App
+
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in Expo Go or in a native build,
 // the environment is set up appropriately
-registerRootComponent(App)
+registerRootComponent(RootApp)

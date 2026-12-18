@@ -29,9 +29,11 @@ const config: KnipConfig = {
     'postinstall-postinstall',
   ],
   ignoreBinaries: [
+    'adb', // Android Debug Bridge (used by dev:clear-data:android)
     'eas', // Expo Application Services
     'licenses', // Yarn command
     'scripts/generate-release-notes.ts', // Used by release-nightly workflow
+    'xcrun', // Xcode CLI (used by dev:clear-data:ios)
   ],
 }
 
